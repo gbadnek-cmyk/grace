@@ -1,0 +1,447 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;Victim Statement Portal — Demo&lt;/title&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg:#f6fbff; --card:#ffffff; --muted:#6b7280; --accent:#6b8cff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--success:#0f766e; --danger:#b91c1c;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: "Lato",system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{margin:0;background:linear-gradient(180deg,var(--bg),#f0f6ff);color:#0f172a;line-height:1.4}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header{background:rgba(255,255,255,.6);backdrop-filter:blur(4px);border-bottom:1px solid rgba(15,23,42,.04)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap{max-width:1000px;margin:0 auto;padding:22px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nav{display:flex;gap:12px;align-items:center;justify-content:space-between}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.brand{display:flex;align-items:center;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#cfe8ff,#e6f0ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#063;box-shadow:0 6px 18px rgba(11,35,92,.06)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nav a{color:var(--muted);text-decoration:none;font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main{padding:28px 0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.grid{display:grid;grid-template-columns:1fr 360px;gap:20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(11,35,92,.04);border:1px solid rgba(15,23,42,.03)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h1,h2{margin:0 0 8px 0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>p.lead{color:var(--muted);margin-top:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>form .row{display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type="text"], input[type="email"], textarea, select, input[type="date"]{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,.07);font-size:15px;background:#fbfeff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>textarea{min-height:120px;resize:vertical}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-primary{background:var(--accent);color:white}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-ghost{background:transparent;border:1px solid rgba(15,23,42,.06)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.muted{color:var(--muted);font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.statement{padding:12px;border-radius:8px;border:1px solid rgba(11,35,92,.04);margin-bottom:10px;background:linear-gradient(180deg,#ffffff,#fbfdff)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer{padding:18px 0;color:var(--muted);font-size:13px;text-align:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.small{font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.resource-list{list-style:none;margin:0;padding:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.resource-list li{margin:8px 0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.admin-area{background:#fff9f9;border:1px solid rgba(185,28,28,.08)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.flex{display:flex;gap:10px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width:960px){.grid{grid-template-columns:1fr} .wrap{padding:12px}}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="brand"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="logo"&gt;VS&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-weight:700"&gt;Victim Statement Portal&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="muted" style="font-size:13px"&gt;A respectful space to share, read, and manage statements&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;gap:12px;align-items:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#submit"&gt;Submit&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#read"&gt;Read&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#resources"&gt;Resources&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#admin"&gt;Admin&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;main class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card" aria-labelledby="home-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 id="home-title"&gt;Welcome — Safe &amp; Respectful&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="lead"&gt;This portal provides a calm, accessible way for people to write victim statements and choose whether they are publicly posted or kept private for an advocate/administrator. Use the form to submit. Public statements appear on the "Read" panel after approval. Private statements are stored locally and can be exported by an admin.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;hr style="margin:16px 0"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="submit"&gt;Submit a Statement&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="statementForm" class="muted" autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex;gap:12px;flex-wrap:wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="flex:1;min-width:180px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="name"&gt;Name (optional)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="name" placeholder="Jane Doe or leave blank for anonymity" type="text" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="min-width:150px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="date"&gt;Date of Incident (optional)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="date" type="date" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="statementText"&gt;Your Statement&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="statementText" placeholder="Write your statement here..." required&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex;gap:10px;margin-top:10px;align-items:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="flex:1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="visibility"&gt;Visibility&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="visibility" aria-label="Choose public or private"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="private"&gt;Private — send to advocate / admin&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="public"&gt;Public — display (anonymized) after approval&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="min-width:190px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="email"&gt;Contact Email (optional)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="email" type="email" placeholder="you@example.com" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top:10px;display:flex;gap:12px;align-items:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="consent" type="checkbox" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="consent" class="muted small"&gt;I consent to submitting this statement. I understand the site is a demo and to contact a professional for urgent help. &lt;a href="#resources"&gt;See resources&lt;/a&gt;.&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="btn btn-primary"&gt;Submit Statement&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" id="previewBtn" class="btn btn-ghost"&gt;Preview&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" id="clearBtn" class="btn btn-ghost"&gt;Clear form&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="formMsg" class="muted small" style="margin-top:8px"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;hr style="margin:16px 0"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="read"&gt;Read Public Statements&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="muted small"&gt;Public statements that have been approved will appear below. Personal info is anonymized by default.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="publicList" style="margin-top:12px"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Quick Resources&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul class="resource-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;National Domestic Violence Hotline:&lt;/strong&gt; 1-800-799-7233&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;National Sexual Assault Hotline (RAINN):&lt;/strong&gt; 1-800-656-4673&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;Mental Health Crisis:&lt;/strong&gt; 988&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted small" style="margin-top:8px"&gt;Local resources should be added before deploying this site for real use.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" style="margin-top:14px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Contact (non-urgent)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted small"&gt;For questions about this demo, email: &lt;a href="mailto:example@demo.org"&gt;example@demo.org&lt;/a&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;hr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h4&gt;Admin&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted small"&gt;Admins can access the private submissions export. The demo uses a simple password check (not secure) — replace with real auth in production.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card admin-area" id="admin" style="margin-top:14px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Admin — Private Submissions&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="muted small"&gt;Enter the admin passcode to view/export private submissions (demo only).&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="adminPass" type="password" placeholder="Admin passcode" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="display:flex;gap:8px;margin-top:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="viewPrivate" class="btn btn-primary"&gt;View&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="exportPrivate" class="btn btn-ghost"&gt;Export JSON&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="wipeLocal" class="btn btn-ghost" title="Clear demo storage"&gt;Wipe Demo Data&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="adminMsg" class="muted small" style="margin-top:8px"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="privateList" style="margin-top:12px;max-height:300px;overflow:auto"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section style="margin-top:18px" class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 id="resources"&gt;Resources &amp; Notes&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="muted"&gt;This section lists organizations, legal help, and quick safety tips. When deploying for real use, replace placeholders with verified, local hotlines and ensure privacy and security policies are legally compliant.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;Always include an accessible privacy policy and consent form.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;If collecting private statements, use server-side encryption and role-based admin access.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;Consider adding two-factor authentication for admins and an audit log.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="small"&gt;Demo Victim Statement Portal — not for production use. Make sure to follow legal and ethical guidelines before collecting any real statements.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Simple client-side demo logic</p>
+<p class="p1"><span class="Apple-converted-space">   </span>- Stores "publicStatements" and "privateStatements" in localStorage</p>
+<p class="p1"><span class="Apple-converted-space">   </span>- Public statements must be approved by admin (toggle stored as approved:false)</p>
+<p class="p1"><span class="Apple-converted-space">   </span>- Private statements are viewable/exportable by admin with a passcode (demo)</p>
+<p class="p1">------------------------ */</p>
+<p class="p2"><br></p>
+<p class="p1">const LS_PUBLIC = 'vs_public_statements_v1';</p>
+<p class="p1">const LS_PRIVATE = 'vs_private_statements_v1';</p>
+<p class="p1">const ADMIN_PASSCODE = 'demo-admin-2025'; // demo only! Replace with secure auth in production</p>
+<p class="p2"><br></p>
+<p class="p1">// helpers</p>
+<p class="p1">const $ = id =&gt; document.getElementById(id);</p>
+<p class="p1">const nowISO = () =&gt; new Date().toISOString();</p>
+<p class="p2"><br></p>
+<p class="p1">function loadArray(key){ try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){ return []; } }</p>
+<p class="p1">function saveArray(key, arr){ localStorage.setItem(key, JSON.stringify(arr)); }</p>
+<p class="p2"><br></p>
+<p class="p1">function sanitizeText(s){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Keep simple newline -&gt; &lt;br&gt; conversion only when rendering via textContent fallback.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return s ? String(s).trim() : '';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Render public list */</p>
+<p class="p1">function renderPublic(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const list = loadArray(LS_PUBLIC);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = $('publicList');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!list.length){ container.innerHTML = '&lt;div class="muted small"&gt;No public statements yet.&lt;/div&gt;'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Only show approved items</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const approved = list.filter(x =&gt; x.approved);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!approved.length){ container.innerHTML = '&lt;div class="muted small"&gt;No public statements have been approved yet.&lt;/div&gt;'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>approved.reverse().forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.className = 'statement';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name = item.name ? `— ${escapeHtml(item.name)}` : '— Anonymous';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const date = item.incidentDate ? ` (${escapeHtml(item.incidentDate)})` : '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const meta = `&lt;div class="muted small"&gt;${name}${date} • ${new Date(item.created).toLocaleString()}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const text = `&lt;div style="margin-top:6px;white-space:pre-wrap"&gt;${escapeHtml(item.text)}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.innerHTML = `&lt;div style="font-weight:700"&gt;${escapeHtml(item.title || 'Statement')}&lt;/div&gt;${meta}${text}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Escape HTML to avoid injection (we still render safe innerHTML only for small parts) */</p>
+<p class="p1">function escapeHtml(s){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!s) return '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return s.replaceAll('&amp;','&amp;amp;').replaceAll('&lt;','&amp;lt;').replaceAll('&gt;','&amp;gt;').replaceAll('"','&amp;quot;').replaceAll("'",'&amp;#x27;');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Form submit */</p>
+<p class="p1">$('statementForm').addEventListener('submit', function(e){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('formMsg').textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const name = sanitizeText($('name').value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const text = sanitizeText($('statementText').value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const incidentDate = $('date').value || '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const visibility = $('visibility').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const email = sanitizeText($('email').value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const consent = $('consent').checked;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!text){ $('formMsg').textContent = 'Please write a statement before submitting.'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!consent){ $('formMsg').textContent = 'Consent is required to submit.'; return; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: 's_' + Math.random().toString(36).slice(2,9),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title: '',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: name,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text: text,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>incidentDate: incidentDate,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>email: email,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>created: nowISO()</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(visibility === 'public'){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Save as unapproved public (admin must approve)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const arr = loadArray(LS_PUBLIC);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>arr.push(Object.assign({}, payload, {approved:false}));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveArray(LS_PUBLIC, arr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('formMsg').textContent = 'Thanks — your public statement was submitted and is awaiting approval.';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Private: save to private storage and open mailto as optional notification</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const parr = loadArray(LS_PRIVATE);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>parr.push(payload);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveArray(LS_PRIVATE, parr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('formMsg').textContent = 'Private statement saved locally. If you want to send to an advocate, use the Export option in Admin or click the email button below.';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Optionally open user's email client to notify an advocate (mailto)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// We'll offer a dialog with a mailto that the user may click.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(confirm('Would you like to open your email client to notify an advocate (optional)?')){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const to = ''; // fill in default advocate email if desired</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const subject = encodeURIComponent('Victim statement submission (private)');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const body = encodeURIComponent('I have submitted a private statement. ID: ' + payload.id + '\\n\\n' + payload.text + '\\n\\nContact: ' + (payload.email || 'not provided'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.location.href = `mailto:${to}?subject=${subject}&amp;body=${body}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// clear form after submit</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('statementText').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('name').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('date').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('email').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('consent').checked = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderPublic();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Preview */</p>
+<p class="p1">$('previewBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const text = $('statementText').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!text){ alert('Write a statement first to preview.'); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const win = window.open('', '_blank', 'width=600,height=500');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const html = `&lt;html&gt;&lt;head&gt;&lt;title&gt;Preview&lt;/title&gt;&lt;style&gt;body{font-family:Arial,Helvetica,sans-serif;padding:20px;color:#0f172a}blockquote{background:#fbfdff;padding:12px;border-left:4px solid #6b8cff;border-radius:6px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h3&gt;Statement preview&lt;/h3&gt;&lt;blockquote&gt;${escapeHtml(text).replaceAll('\\n','&lt;br/&gt;')}&lt;/blockquote&gt;&lt;/body&gt;&lt;/html&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>win.document.write(html);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Clear form */</p>
+<p class="p1">$('clearBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(confirm('Clear the form?')) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('statementText').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('name').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('date').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('email').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('consent').checked = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$('formMsg').textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Admin: view private */</p>
+<p class="p1">$('viewPrivate').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pass = $('adminPass').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const msg = $('adminMsg');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>msg.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pass !== ADMIN_PASSCODE){ msg.textContent = 'Incorrect passcode.'; msg.style.color = 'var(--danger)'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>msg.style.color = 'var(--success)';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>msg.textContent = 'Access granted (demo only).';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderPrivateList();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Render private list */</p>
+<p class="p1">function renderPrivateList(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const list = loadArray(LS_PRIVATE);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = $('privateList');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!list.length){ container.innerHTML = '&lt;div class="muted small"&gt;No private submissions yet.&lt;/div&gt;'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>list.slice().reverse().forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.className = 'statement';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const heading = `&lt;div style="font-weight:700"&gt;Private Submission ${escapeHtml(item.id)}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const meta = `&lt;div class="muted small"&gt;${item.name ? escapeHtml(item.name) : 'Anonymous'} • ${item.incidentDate || 'date not provided'} • ${new Date(item.created).toLocaleString()}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const txt = `&lt;div style="margin-top:6px;white-space:pre-wrap"&gt;${escapeHtml(item.text)}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.innerHTML = heading + meta + txt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Export private */</p>
+<p class="p1">$('exportPrivate').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pass = $('adminPass').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const msg = $('adminMsg');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>msg.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pass !== ADMIN_PASSCODE){ msg.textContent = 'Incorrect passcode.'; msg.style.color = 'var(--danger)'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = loadArray(LS_PRIVATE);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!data.length){ msg.textContent = 'No private submissions to export.'; msg.style.color = 'var(--muted)'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.download = 'private-submissions.json';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.remove();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>msg.textContent = 'Exported private submissions as JSON.';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>msg.style.color = 'var(--success)';</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Wipe demo data (use carefully) */</p>
+<p class="p1">$('wipeLocal').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!confirm('Wipe all demo stored statements (public &amp; private)? This cannot be undone (in this browser).')) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.removeItem(LS_PUBLIC);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.removeItem(LS_PRIVATE);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('adminMsg').textContent = 'Demo data wiped.';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('adminMsg').style.color = 'var(--danger)';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderPublic();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>$('privateList').innerHTML = '';</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* Admin moderation: toggle public approve in a simple way (double-click in console for demo) */</p>
+<p class="p1">/* Provide a simple UI: if admin pass is entered, allow clicking public statements to approve */</p>
+<p class="p1">document.addEventListener('click', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// If click on a public statement heading while admin pass is set, open a tiny moderation dialog</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pass = $('adminPass').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pass !== ADMIN_PASSCODE) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.target.closest('.statement') &amp;&amp; e.target.closest('#publicList')){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const node = e.target.closest('.statement');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// find the visible text and match to stored statements (best-effort)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const list = loadArray(LS_PUBLIC);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// we will just toggle the most recent unapproved one (simple demo)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const unapproved = list.filter(x =&gt; !x.approved);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!unapproved.length){ alert('No unapproved public statements left.'); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const toApprove = unapproved[unapproved.length - 1];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!confirm('Approve the most recent unapproved public statement (demo)?')) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// set approved</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;list.length;i++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(list[i].id === toApprove.id){ list[i].approved = true; list[i].approvedAt = new Date().toISOString(); break; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveArray(LS_PUBLIC, list);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderPublic();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert('Statement approved (demo).');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* initial demo data: populate a sample public statement if none exists */</p>
+<p class="p1">(function seed(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const p = loadArray(LS_PUBLIC);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const prv = loadArray(LS_PRIVATE);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!p.length){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p.push({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: 'seed1',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: 'Sample public statement',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: 'Anonymous',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text: 'This is a sample public-facing statement to show layout. In real deployment, statements should be reviewed before publishing.',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>incidentDate: '',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>email: '',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>created: nowISO(),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>approved: true,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>approvedAt: nowISO()</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveArray(LS_PUBLIC, p);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!prv.length){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prv.push({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: 'pseed1',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: 'Private submitter',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text: 'This is a sample private statement. Private statements are not publicly shown and are visible only to admins with the passcode.',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>incidentDate: '2025-01-01',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>email: 'demo@example.com',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>created: nowISO()</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveArray(LS_PRIVATE, prv);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderPublic();</p>
+<p class="p1">})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
